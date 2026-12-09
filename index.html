@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Myiesha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ================= RESET & VARIABEL WARNA ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --hero-bg-light: #d7e6ff;
+            --hero-bg-mid: #b9d2fa;
+            --hero-navy: #072856;
+            --hero-blue-bright: #1454a8;
+            --dark-navy-primary: #091326;
+            --dark-navy-secondary: #0f1e38;
+            --dark-navy-border: #1e355e;
+            --accent-sky: #7aa8e8;
+            --text-light: #f1f5fb;
+            --text-muted: #9eb2d1;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-navy-primary);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* ================= BAGIAN 1: PEMBUKA (HERO SECTION) ================= */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 92vh;
+            background: radial-gradient(circle at 20% 20%, #e4eeff 0%, var(--hero-bg-light) 45%, var(--hero-bg-mid) 100%);
+            color: var(--hero-navy);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 6%;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .blob-top-right {
+            top: -60px;
+            right: -40px;
+            width: 340px;
+            height: 220px;
+            background: linear-gradient(135deg, #1b529e, #0d3673);
+            border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+            opacity: 0.92;
+        }
+
+        .blob-top-right-outline {
+            top: -30px;
+            right: -20px;
+            width: 390px;
+            height: 250px;
+            background: rgba(65, 122, 209, 0.35);
+            border-radius: 50% 40% 60% 40% / 40% 60% 40% 60%;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .blob-bottom-left {
+            bottom: -80px;
+            left: -50px;
+            width: 280px;
+            height: 170px;
+            background: linear-gradient(45deg, #0c3878, #306bc4);
+            border-radius: 60% 40% 50% 50% / 60% 60% 40% 40%;
+            border-top: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .blob-bottom-right {
+            bottom: -70px;
+            right: -40px;
+            width: 240px;
+            height: 150px;
+            background: rgba(93, 146, 224, 0.35);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hero-top {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .role {
+            display: flex;
+            flex-direction: column;
+            font-size: 1.05rem;
+            font-weight: 500;
+            line-height: 1.25;
+            position: relative;
+        }
+
+        .role .line {
+            position: absolute;
+            left: 85px;
+            top: 22px;
+            width: 65px;
+            height: 1.5px;
+            background-color: var(--hero-navy);
+            opacity: 0.6;
+        }
+
+        .year-tag {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .hero-center {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: auto 0;
+            padding: 30px 0;
+        }
+
+        .bold-title {
+            font-size: clamp(3.3rem, 8.8vw, 7.6rem);
+            font-weight: 800;
+            line-height: 0.92;
+            letter-spacing: -0.04em;
+            color: var(--hero-navy);
+            text-transform: lowercase;
+            user-select: none;
+        }
+
+        .script-overlay {
+            position: absolute;
+            bottom: 4%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: rotate(-5deg);
+        }
+
+        .script-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.2rem, 7vw, 6rem);
+            color: #ffffff;
+            font-weight: 400;
+            text-shadow: 0 4px 18px rgba(7, 40, 86, 0.55);
+            letter-spacing: 1px;
+        }
+
+        .heart-doodle {
+            width: clamp(32px, 4vw, 48px);
+            height: clamp(32px, 4vw, 48px);
+            transform: rotate(10deg);
+            filter: drop-shadow(0 3px 8px rgba(7, 40, 86, 0.4));
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--hero-navy);
+        }
+
+        .sparkle-left {
+            width: 34px;
+            height: 34px;
+            left: 6%;
+            top: 48%;
+        }
+
+        .sparkle-top-1 {
+            width: 38px;
+            height: 38px;
+            right: 26%;
+            top: -12px;
+        }
+
+        .sparkle-top-2 {
+            width: 18px;
+            height: 18px;
+            right: 23%;
+            top: -32px;
+        }
+
+        .hero-footer {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--hero-navy);
+            transition: transform 0.2s ease;
+        }
+
+        .social-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .icon-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--hero-navy);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .divider {
+            color: var(--hero-navy);
+            opacity: 0.35;
+        }
+
+        /* ================= BAGIAN 2: ABOUT & COMMISSION (DARK AESTHETIC BLUE) ================= */
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .bg-navy-deep {
+            background-color: var(--dark-navy-primary);
+        }
+
+        .bg-navy-muted {
+            background-color: var(--dark-navy-secondary);
+        }
+
+        .text-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 10%;
+        }
+
+        .text-inner {
+            max-width: 440px;
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent-sky);
+            margin-bottom: 14px;
+        }
+
+        .serif-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: 0.02em;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .text-inner p {
+            font-size: 0.92rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 10px 30px;
+            border: 1px solid var(--accent-sky);
+            border-radius: 50px;
+            color: var(--accent-sky);
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-sky);
+            color: var(--dark-navy-primary);
+        }
+
+        .media-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 8%;
+        }
+
+        .photo-placeholder {
+            position: relative;
+            background-color: rgba(9, 19, 38, 0.55);
+            border: 1.5px dashed var(--dark-navy-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .photo-placeholder:hover {
+            border-color: var(--accent-sky);
+        }
+
+        .portrait-frame {
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 3 / 4;
+        }
+
+        .placeholder-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            opacity: 0.6;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .placeholder-label i {
+            font-size: 2rem;
+            color: var(--accent-sky);
+        }
+
+        .photo-placeholder img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        /* ================= BAGIAN 3: MY FAV THINGS (PERSIS GAMBAR 1 BARU) ================= */
+        .fav-things-section {
+            position: relative;
+            background: linear-gradient(135deg, #eef4ff 0%, #d4e4ff 100%);
+            color: var(--hero-navy);
+            padding: 80px 8%;
+            overflow: hidden;
+        }
+
+        .fav-container {
+            max-width: 1020px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .fav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 42px;
+        }
+
+        .fav-title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fav-title {
+            font-size: clamp(2rem, 3.6vw, 2.8rem);
+            font-weight: 800;
+            color: var(--hero-navy);
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+        }
+
+        .fav-line {
+            width: 110px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--hero-navy), transparent);
+            opacity: 0.65;
+        }
+
+        /* Dekorasi percikan cat di kanan atas seperti gambar 1 */
+        .paint-splash {
+            width: 54px;
+            height: 54px;
+            color: var(--hero-navy);
+            opacity: 0.9;
+        }
+
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .fav-card {
+            background-color: #b7d2fc;
+            border-radius: 26px;
+            padding: 36px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 18px;
+            min-height: 205px;
+            box-shadow: 0 10px 25px rgba(7, 40, 86, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .fav-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(7, 40, 86, 0.15);
+        }
+
+        .fav-icon {
+            width: 58px;
+            height: 58px;
+            color: var(--hero-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fav-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fav-card-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--hero-navy);
+            line-height: 1.3;
+        }
+
+        .fav-blob-bottom {
+            position: absolute;
+            bottom: -60px;
+            left: -40px;
+            width: 260px;
+            height: 140px;
+            background: linear-gradient(45deg, #1b529e, #4882d6);
+            border-radius: 60% 40% 50% 50%;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* ================= BAGIAN 4: MY ART WORKS (PERSIS GAMBAR 3 - BIRU TUA AESTETIK) ================= */
+        .artworks-section {
+            background: radial-gradient(circle at 50% 0%, #112547 0%, #071124 75%);
+            padding: 90px 6%;
+            text-align: center;
+            border-top: 1px solid var(--dark-navy-border);
+            border-bottom: 1px solid var(--dark-navy-border);
+        }
+
+        .artworks-number {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            color: var(--accent-sky);
+            margin-bottom: 10px;
+        }
+
+        /* Teks Outline Persis Seperti Gambar 3 */
+        .outline-heading {
+            font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1.5px #a8c7f5;
+            margin-bottom: 45px;
+            line-height: 1.05;
+        }
+
+        /* Bingkai Garis Ganda Luar (Outer Frame) seperti Gambar 3 */
+        .artworks-outer-frame {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 18px;
+            border: 1.5px solid rgba(168, 199, 245, 0.35);
+            background-color: rgba(9, 19, 38, 0.45);
+        }
+
+        .artworks-inner-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .artwork-slot {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            background-color: #0d1c36;
+            border: 1px solid rgba(168, 199, 245, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .artwork-slot img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        /* ================= BAGIAN 5: LET'S WORK TOGETHER (PERSIS GAMBAR 2 BARU) ================= */
+        .contact-banner-section {
+            position: relative;
+            background: radial-gradient(circle at 15% 25%, #edf4ff 0%, #d4e5ff 60%, #bdd6fc 100%);
+            color: var(--hero-navy);
+            padding: 90px 8%;
+            overflow: hidden;
+        }
+
+        .contact-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr auto 1fr;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .contact-left {
+            position: relative;
+        }
+
+        .lets-work-title {
+            font-size: clamp(2.8rem, 5.2vw, 4.3rem);
+            font-weight: 800;
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            color: var(--hero-navy);
+        }
+
+        .lets-work-title span {
+            display: block;
+            color: var(--hero-blue-bright);
+        }
+
+        .swoosh-underline {
+            width: 220px;
+            height: 26px;
+            margin-top: 8px;
+            color: var(--hero-blue-bright);
+        }
+
+        .contact-sparkle {
+            position: absolute;
+            right: 18%;
+            bottom: 34px;
+            width: 24px;
+            height: 24px;
+            color: var(--hero-blue-bright);
+        }
+
+        .thanks-note {
+            margin-top: 26px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            color: var(--hero-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vertical-separator {
+            width: 1.5px;
+            height: 180px;
+            background-color: var(--hero-navy);
+            opacity: 0.45;
+        }
+
+        .contact-right {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--hero-navy);
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .contact-row:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--hero-navy);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Dekorasi Sudut Kanan Bawah Contact Banner */
+        .contact-blob-right {
+            position: absolute;
+            bottom: -70px;
+            right: -40px;
+            width: 340px;
+            height: 190px;
+            background: linear-gradient(135deg, #2b6cc4, #0a3470);
+            border-radius: 60% 40% 0 0 / 70% 50% 0 0;
+            border-top: 2px solid rgba(255, 255, 255, 0.75);
+            z-index: 1;
+        }
+
+        .contact-heart-doodle {
+            position: absolute;
+            bottom: 34px;
+            right: 45px;
+            width: 44px;
+            height: 44px;
+            z-index: 2;
+        }
+
+        .contact-top-sparkles {
+            position: absolute;
+            top: 32px;
+            right: 65px;
+            color: #6396db;
+            width: 34px;
+            height: 34px;
+        }
+
+        /* ================= RESPONSIVE (HP & TABLET) ================= */
+        @media (max-width: 900px) {
+            .split-row,
+            .artworks-inner-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fav-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 32px;
+            }
+
+            .vertical-separator {
+                width: 120px;
+                height: 1.5px;
+                margin: 0 auto;
+            }
+
+            .contact-right {
+                align-items: center;
+            }
+
+            .thanks-note {
+                justify-content: center;
+            }
+
+            .media-box {
+                order: -1;
+            }
+
+            .divider {
+                display: none;
+            }
+
+            .hero-footer {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .fav-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. PEMBUKA (HERO SECTION) ================= -->
+    <header class="hero-section">
+        <div class="blob blob-top-right"></div>
+        <div class="blob blob-top-right-outline"></div>
+        <div class="blob blob-bottom-left"></div>
+        <div class="blob blob-bottom-right"></div>
+
+        <div class="hero-top">
+            <div class="role">
+                <span>Graphic</span>
+                <span>Designer</span>
+                <div class="line"></div>
+            </div>
+            <div class="year-tag">
+                <span>2026 Portfolio</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </div>
+
+        <div class="hero-center">
+            <svg class="sparkle sparkle-left" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <svg class="sparkle sparkle-top-1" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <svg class="sparkle sparkle-top-2" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+
+            <h1 class="bold-title">welcome to<br>my world</h1>
+            <div class="script-overlay">
+                <span class="script-name">myiesha</span>
+                <svg class="heart-doodle" viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="2.2">
+                    <path d="M25 42C25 42 7 29 7 16C7 10 12 6 17 6C21 6 24 9 25 12C26 9 29 6 33 6C38 6 43 10 43 16C43 29 25 42 25 42Z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-footer">
+            <a href="#contact" class="social-item">
+                <span class="icon-circle"><i class="fa-solid fa-phone"></i></span>
+                <span>1234567890</span>
+            </a>
+            <span class="divider">|</span>
+            <a href="mailto:myieshaaliza526@gmail.com" class="social-item">
+                <span class="icon-circle"><i class="fa-regular fa-envelope"></i></span>
+                <span>myieshaaliza526@gmail.com</span>
+            </a>
+            <span class="divider">|</span>
+            <a href="https://instagram.com/ivyesha.03" target="_blank" class="social-item">
+                <span class="icon-circle"><i class="fa-brands fa-instagram"></i></span>
+                <span>@ivyesha.03</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= 2. ABOUT SECTION ================= -->
+    <section class="split-row">
+        <div class="text-box bg-navy-deep">
+            <div class="text-inner">
+                <span class="eyebrow">ABOUT</span>
+                <h2 class="serif-heading">THE VISION BEHIND<br>THE ART</h2>
+                <p>I'm Myiesha, an artist fueled by creativity and a love for storytelling.</p>
+                <p>I specialize in visual art & design, drawing inspiration from the blue hues of the night sky and ocean.</p>
+                <p>My work reflects a journey of exploration, blending emotion, technique, and vision. Dive into my world and discover the inspiration behind every brushstroke.</p>
+                <a href="#artworks" class="btn-outline">My Work</a>
+            </div>
+        </div>
+
+        <div class="media-box bg-navy-muted">
+            <div class="photo-placeholder portrait-frame">
+                <img src="fotoku.jpg" alt="Foto Profil Myiesha">
+                <div class="placeholder-label">
+                    <i class="fa-regular fa-image"></i>
+                    <span>Slot Foto Profil</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. MY FAV THINGS (PERSIS GAMBAR 1) ================= -->
+    <section class="fav-things-section">
+        <div class="fav-blob-bottom"></div>
+        <div class="fav-container">
+            <div class="fav-header">
+                <div class="fav-title-group">
+                    <h2 class="fav-title">my fav things</h2>
+                    <div class="fav-line"></div>
+                </div>
+                <!-- Dekorasi percikan cat di kanan atas -->
+                <svg class="paint-splash" viewBox="0 0 60 60" fill="currentColor">
+                    <path d="M14 10C17 10 19 16 17 24C15 31 12 26 11 19C10 13 12 10 14 10Z"/>
+                    <path d="M44 12C48 12 49 18 46 27C44 33 41 26 37 22C34 19 40 12 44 12Z"/>
+                    <path d="M27 25C32 24 35 28 32 32C28 35 21 36 21 31C21 27 24 25 27 25Z"/>
+                </svg>
+            </div>
+
+            <div class="fav-grid">
+                <!-- Kotak 1: try new things -->
+                <div class="fav-card">
+                    <div class="fav-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="32" cy="32" r="22"/>
+                            <polygon points="39,25 35,35 25,39 29,29" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="fav-card-label">try new<br>things</span>
+                </div>
+
+                <!-- Kotak 2: outer space -->
+                <div class="fav-card">
+                    <div class="fav-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="32" cy="32" r="14" fill="currentColor"/>
+                            <ellipse cx="32" cy="32" rx="26" ry="9" transform="rotate(-25 32 32)"/>
+                            <circle cx="14" cy="14" r="2" fill="currentColor" stroke="none"/>
+                            <circle cx="50" cy="48" r="2.5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <span class="fav-card-label">outer<br>space</span>
+                </div>
+
+                <!-- Kotak 3: fox -->
+                <div class="fav-card">
+                    <div class="fav-icon">
+                        <svg viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M14 12L24 24H40L50 12L52 34L32 52L12 34L14 12Z"/>
+                            <path d="M22 34L32 48L42 34H22Z" fill="#b7d2fc"/>
+                            <circle cx="24" cy="31" r="2.2" fill="#072856"/>
+                            <circle cx="40" cy="31" r="2.2" fill="#072856"/>
+                            <circle cx="32" cy="44" r="2.5" fill="#072856"/>
+                        </svg>
+                    </div>
+                    <span class="fav-card-label">fox</span>
+                </div>
+
+                <!-- Kotak 4: drawing/painting -->
+                <div class="fav-card">
+                    <div class="fav-icon">
+                        <svg viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M32 10C19.8 10 10 19.3 10 30.8C10 42.3 19.8 51.5 32 51.5C35.2 51.5 37.8 49 37.8 45.8C37.8 44.3 37.2 42.9 36.3 41.9C35.4 40.9 34.9 39.6 34.9 38.2C34.9 35 37.5 32.4 40.7 32.4H44.5C50.3 32.4 55 27.7 55 21.9C55 15 44.6 10 32 10ZM20.5 29C18.6 29 17 27.4 17 25.5C17 23.6 18.6 22 20.5 22C22.4 22 24 23.6 24 25.5C24 27.4 22.4 29 20.5 29ZM27.5 20C25.6 20 24 18.4 24 16.5C24 14.6 25.6 13 27.5 13C29.4 13 31 14.6 31 16.5C31 18.4 29.4 20 27.5 20ZM37.5 20C35.6 20 34 18.4 34 16.5C34 14.6 35.6 13 37.5 13C39.4 13 41 14.6 41 16.5C41 18.4 39.4 20 37.5 20ZM44.5 27C42.6 27 41 25.4 41 23.5C41 21.6 42.6 20 44.5 20C46.4 20 48 21.6 48 23.5C48 25.4 46.4 27 44.5 27Z"/>
+                        </svg>
+                    </div>
+                    <span class="fav-card-label">drawing/<br>painting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. MY ART WORKS (PERSIS GAMBAR 3 - BIRU TUA AESTETIK) ================= -->
+    <section id="artworks" class="artworks-section">
+        <span class="artworks-number">02</span>
+        <h2 class="outline-heading">MY ART WORKS</h2>
+
+        <div class="artworks-outer-frame">
+            <div class="artworks-inner-grid">
+                <!-- Slot Karya 1 (Kosong) -->
+                <div class="artwork-slot">
+                  <img src="gambar2.jpg" alt="Artwork 1">
+                </div>
+
+                <!-- Slot Karya 2 (Kosong) -->
+                <div class="artwork-slot">
+                    <img src="gambar3.jpeg" alt="Artwork 2">
+                </div>
+
+                <!-- Slot Karya 3 (Kosong) -->
+                <div class="artwork-slot">
+                   <img src="gambar4.jpeg" alt="Artwork 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. COMMISSION SECTION ================= -->
+    <section class="split-row">
+        <div class="media-box bg-navy-muted">
+            <div class="photo-placeholder portrait-frame">
+               <img src="gambar5.jpeg" alt="Detail Karya Myiesha">
+                <div class="placeholder-label">
+                    <i class="fa-regular fa-image"></i>
+                    <span>Slot Foto Tambahan</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-box bg-navy-deep">
+            <div class="text-inner">
+                <span class="eyebrow">COMMISSION</span>
+                <h2 class="serif-heading">BRUSHSTROKES &<br>DREAMSCAPES</h2>
+                <p>Looking for a custom piece that's uniquely yours? I'm passionate about collaborating with clients to create art that captures their ideas and tells their story.</p>
+                <p>Whether it's a personal portrait, a one-of-a-kind illustration, or a design tailored to your needs, I'll work closely with you to bring your vision to life.</p>
+                <p>Let's create something extraordinary together—reach out to discuss your ideas and start your commission today!</p>
+                <a href="#contact" class="btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. PENUTUP / CONTACT (PERSIS GAMBAR 2 BARU) ================= -->
+    <footer id="contact" class="contact-banner-section">
+        <!-- Bintang kilau kanan atas -->
+        <svg class="contact-top-sparkles" viewBox="0 0 36 36" fill="currentColor">
+            <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+            <path d="M28 16L29.2 20.8L34 22L29.2 23.2L28 28L26.8 23.2L22 22L26.8 20.8L28 16Z"/>
+        </svg>
+
+        <div class="contact-container">
+            <div class="contact-left">
+                <h2 class="lets-work-title">
+                    Let’s Work
+                    <span>Together!</span>
+                </h2>
+                <!-- Garis lengkung kuas di bawah tulisan -->
+                <svg class="swoosh-underline" viewBox="0 0 240 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+                    <path d="M8 22C75 6 155 4 225 12"/>
+                    <path d="M35 25C95 12 160 10 212 15" stroke-width="1.6" opacity="0.7"/>
+                </svg>
+
+                <!-- Bintang kilau di samping Together! -->
+                <svg class="contact-sparkle" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                </svg>
+
+                <div class="thanks-note">
+                    <span>THANK YOU FOR WATCHING</span>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </div>
+
+            <div class="vertical-separator"></div>
+
+            <div class="contact-right">
+                <a href="mailto:myieshaaliza526@gmail.com" class="contact-row">
+                    <span class="contact-badge"><i class="fa-regular fa-envelope"></i></span>
+                    <span>myieshaaliza526@gmail.com</span>
+                </a>
+
+                <a href="tel:082382233311" class="contact-row">
+                    <span class="contact-badge"><i class="fa-solid fa-phone"></i></span>
+                    <span>1234567890</span>
+                </a>
+
+                <a href="https://instagram.com/ivyesha.03" target="_blank" class="contact-row">
+                    <span class="contact-badge"><i class="fa-brands fa-instagram"></i></span>
+                    <span>@ivyesha.03</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Gelombang & Hati Putih Sudut Kanan Bawah -->
+        <div class="contact-blob-right"></div>
+        <svg class="contact-heart-doodle" viewBox="0 0 50 50" fill="none" stroke="white" stroke-width="2.2">
+            <path d="M25 42C25 42 7 29 7 16C7 10 12 6 17 6C21 6 24 9 25 12C26 9 29 6 33 6C38 6 43 10 43 16C43 29 25 42 25 42Z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </footer>
+
+</body>
+</html>
